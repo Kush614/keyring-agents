@@ -391,6 +391,7 @@ async function tick() {
 (async function init() {
   F = await api("/api/fleet");
   $("grok").textContent = F.grok.status === "ok" ? `🧠 ${F.grok.model} · 20 Grok brains` : `🧠 Grok: keyword planner (API has no credits)`;
+  if (["tower", "quantum", "matrix", "audit"].includes(location.hash.slice(1))) tab(location.hash.slice(1));
   $("grok").className = "pill " + (F.grok.status === "ok" ? "ok" : "warn");
   layout(); draw(); side(); pane();
   await tick(); setInterval(tick, 700);
