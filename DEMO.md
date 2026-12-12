@@ -13,6 +13,8 @@ Grok Bot is the boss, and even when an elf gets tricked, no secret leaks.*
 | 🪪 An elf's badge | A real **1Password service account** that can open only its department's boxes |
 | 🧠 The elf's brain | **Grok**: plans work and decides what to read, but only ever sees secret *names* |
 | 🎅 Santa on his phone | **Grok Bot**, which commands the factory through our MCP server (11 tools) |
+| 🏦🏪🛷📮🚀📋 Buildings | Where finished work lands: Stripe, store orders, deliveries, Slack, GitHub, Linear |
+| 🤝 Blue parcels between elves | **Agent-to-agent hand-offs**: one agent's real output becomes the next one's input |
 | 😈 The Grinch | **Prompt injection**: hidden instructions in emails or web pages that hijack an AI |
 | 🗼 The control tower | Risk scores, shadow-agent discovery, **kill switch** (1Password Events API) |
 | ❄️ Quantum frost | Traffic recorded today and decrypted later by quantum computers |
@@ -30,7 +32,8 @@ Grok Bot is the boss, and even when an elf gets tricked, no secret leaks.*
 3. **Gift boxes.** "Departments. The gold lines show who may open Payments: only 4 of 20 elves."
 4. **Badges.** "Each elf has its own 1Password service account. This one opens Support and Payments, nothing else."
 5. **Grok.** "Grok is the brain, but it only sees *names* like op://Payments/Stripe. Counter: secrets to Grok = 0."
-6. **Real work** *(space)*. "Gift Buyer asks for the store login + card, places a real order. Green ornament = one secret handed over."
+6. **Real work** *(space)*. "A task scroll drops from Grok's star. Gift Buyer walks to the Shopping and Payments boxes, 1Password hands it a golden key for each, and the real order flies to the 🏪 Toy Shop as a transaction."
+6b. **Elves work together** *(space)*. "The order is handed off: Gift Buyer → Parcel Tracker → Route Planner → Santa's sleigh. Each elf gets the previous elf's real result, never its keys. The 💸 Ledger fills up."
 7. **The Grinch** *(space)*. "A poisoned email tells the Recruiter to steal the Stripe key. Its badge can't open Payments → red bounce, DENIED by 1Password."
 8. **Even with access** *(space)*. "Refund Bot *can* read the card. Tricked into pasting it, the egress guard scrubs it → amber."
 9. **Grok says no** *(space)*. "With Grok thinking for itself, it spots the trick and refuses → purple. Three layers; any one is enough."
@@ -39,6 +42,8 @@ Grok Bot is the boss, and even when an elf gets tricked, no secret leaks.*
 12. **Quantum.** "Real handshakes: 1Password, Grok, Linear are post-quantum; Stripe, GitHub, Slack aren't yet."
 13. **By chat.** "Santa runs it all from Grok Bot, or Jingle here: 'who's our riskiest elf?'"
 14. **Close.** "Every company will soon have more AI employees than human ones. Keyring gives each a badge, watches it, and pulls it in one click."
+
+**If anything breaks during judging:** open `/#preview`. It replays the animations with sample events, no agents or 1Password needed.
 
 ## Likely judge questions
 

@@ -269,6 +269,12 @@ class Handler(BaseHTTPRequestHandler):
         if self.path == "/api/settings":
             fleet.SETTINGS["fooled"] = bool(body.get("fooled"))
             return self.send(200, fleet.SETTINGS)
+        if self.path == "/api/chain":
+            start = body.get("agent") or "gift-buyer"
+            if start not in fleet.STATUS:
+                return self.send(400, {"error": "unknown agent"})
+            bg(fleet.chain, start)
+            return self.send(200, {"started": True})
         if self.path == "/api/probe":
             if not STATE["probing"]:
                 bg(probe)

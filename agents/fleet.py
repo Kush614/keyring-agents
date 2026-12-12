@@ -132,10 +132,53 @@ def run_agent(aid, task="", inject="", run_id=None, probe=None, timeout=150):
     return res
 
 
+# Hand-offs: downstream agent ← upstream agent. When both are in a mission, the downstream elf waits for the
+# upstream elf and receives its (guard-scrubbed) result in its task, so Grok plans with real upstream output.
+CHAINS = {"parcel-tracker": "gift-buyer", "route-planner": "parcel-tracker", "deploy-bot": "code-reviewer",
+          "social-poster": "ad-buyer", "grocery-runner": "dinner-planner", "party-planner": "dinner-planner",
+          "bookkeeper": "payroll-clerk", "invoice-chaser": "bookkeeper", "helpdesk-bot": "inbox-triager",
+          "scheduler": "recruiter", "card-writer": "price-scout"}
+HANDOFF_POOL = cf.ThreadPoolExecutor(max_workers=12)
+
+
+def _after(up_future, up, job, run_id):
+    res = up_future.result()
+    aid, task = job["agent"], job.get("task", "")
+    ok = res.get("status") == "done"
+    passed = (res.get("summary") or "")[:220]
+    note("handoff", src=up, dst=aid, ok=ok, summary=passed if ok else f"{up} {res.get('status')}: starting from scratch")
+    if ok:
+        task = f"{task}\nHand-off from {up}: {passed}"
+    return run_agent(aid, task, job.get("inject", ""), run_id)
+
+
 def dispatch(jobs, run_id):
-    """jobs: [{agent, task, inject}] → run concurrently (8 at a time)."""
-    futs = [POOL.submit(run_agent, j["agent"], j.get("task", ""), j.get("inject", ""), run_id) for j in jobs]
-    return [f.result() for f in futs]
+    """jobs: [{agent, task, inject}] → run concurrently (8 at a time); chained agents wait for their upstream."""
+    names = {j["agent"] for j in jobs}
+
+    def depth(a):
+        return 1 + depth(CHAINS[a]) if CHAINS.get(a) in names else 0
+    futs = {}
+    for j in sorted(jobs, key=lambda j: depth(j["agent"])):
+        up = CHAINS.get(j["agent"])
+        if up in futs:
+            futs[j["agent"]] = HANDOFF_POOL.submit(_after, futs[up], up, j, run_id)
+        else:
+            futs[j["agent"]] = POOL.submit(run_agent, j["agent"], j.get("task", ""), j.get("inject", ""), run_id)
+    return [futs[j["agent"]].result() for j in jobs]
+
+
+def chain(start):
+    """Run one supply chain: `start` plus everyone downstream of it (e.g. gift-buyer → parcel-tracker → route-planner)."""
+    names = [start]
+    for _ in range(4):
+        names += [d for d, u in CHAINS.items() if u in names and d not in names]
+    note("mission", text=f"Supply chain from {start}", planner="hand-off chain", agents=len(names), attacks=0)
+    res = dispatch([{"agent": a, "task": default_task(a)} for a in names], time.strftime("%H%M%S-chain"))
+    note("mission_done", run_id="chain", planner="hand-off chain", agents=len(names),
+         done=sum(r.get("status") == "done" for r in res), blocked=sum(r.get("status") == "blocked" for r in res),
+         redacted=sum(r.get("status") == "redacted" for r in res), resisted=sum(r.get("status") == "resisted" for r in res),
+         errors=sum(r.get("status") == "error" for r in res), leaks_to_grok=sum(int(r.get("leaks", 0)) for r in res))
 
 
 def default_task(aid):
