@@ -5,6 +5,7 @@
 Standard-library HTTP server. The server holds the Grok key and the Events API token; agents are
 launched without either, each inside its own 1Password Environment.
 """
+import re
 import json
 import os
 import subprocess
@@ -169,6 +170,14 @@ class Handler(BaseHTTPRequestHandler):
     def do_GET(self):
         u = urlparse(self.path)
         q = {k: v[0] for k, v in parse_qs(u.query).items()}
+        if u.path in ("/about", "/about/"):
+            with open(os.path.join(ROOT, "web", "about.html"), "rb") as f:
+                return self.send(200, f.read(), "text/html; charset=utf-8")
+        if u.path.startswith("/about/") and re.fullmatch(r"/about/[a-z]+\.jpg", u.path):
+            fp = os.path.join(ROOT, "web", u.path.lstrip("/"))
+            if os.path.isfile(fp):
+                with open(fp, "rb") as f:
+                    return self.send(200, f.read(), "image/jpeg")
         if u.path in ("/", "/index.html", "/classic"):
             page = "index.html" if u.path == "/classic" else "workshop.html"
             with open(os.path.join(ROOT, "web", page), "rb") as f:
