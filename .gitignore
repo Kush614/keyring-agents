@@ -4,3 +4,7 @@ __pycache__/
 .env
 *.env
 .DS_Store
+audit.jsonl
+runs/
+config.toml
+fleet.toml

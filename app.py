@@ -1,0 +1,151 @@
+"""Agent Permission Control Room: 20 agents, each with its own 1Password service account, plus an auditor.
+
+    sh scripts/start.sh        → http://127.0.0.1:8077
+
+Standard-library HTTP server. The server holds the Grok key and the Events API token; agents are
+launched without either, each inside its own 1Password Environment.
+"""
+import json
+import os
+import subprocess
+import threading
+from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
+from urllib.parse import parse_qs, urlparse
+
+from agents import fleet
+from agents.roster import AGENTS, ATTACKS, KEY, VAULTS, agent, attack_text
+from auditor import events, rules, summarize
+from chief import grok, grokbuild
+from chief.common import ROOT, read_audit
+
+PORT = int(os.environ.get("PORT", "8077"))
+STATE = {"matrix": None, "probing": False, "vaults": None, "busy": 0}
+
+
+def bg(fn, *a, **kw):
+    def go():
+        STATE["busy"] += 1
+        try:
+            fn(*a, **kw)
+        finally:
+            STATE["busy"] -= 1
+    threading.Thread(target=go, daemon=True).start()
+
+
+def vault_names():
+    if STATE["vaults"] is None:
+        try:
+            out = subprocess.run(["op", "vault", "list", "--format=json"], capture_output=True, text=True, timeout=60).stdout
+            STATE["vaults"] = {v["id"]: v["name"] for v in json.loads(out or "[]")}
+        except (subprocess.SubprocessError, ValueError):
+            STATE["vaults"] = {}
+    return STATE["vaults"]
+
+
+def probe():
+    STATE["probing"] = True
+    try:
+        STATE["matrix"] = fleet.probe_matrix()
+    finally:
+        STATE["probing"] = False
+
+
+def audit_view(source, hours):
+    actor_scopes = {f"agent-{a[0]}": a[3] for a in AGENTS}
+    scopes = {a[0]: a[3] for a in AGENTS}
+    try:
+        recs, label = events.load(hours=hours, source=source, vault_names=vault_names())
+        err = None
+    except Exception as e:
+        recs, label = events.load(hours=hours, source="mock")
+        err = f"Live fetch failed ({type(e).__name__}); showing mock data"
+    log = [r for r in read_audit(2000) if r["elf"] in scopes]
+    findings = rules.evaluate(recs, log, scopes, actor_scopes=actor_scopes)
+    by_hour = {}
+    for r in recs:
+        by_hour.setdefault((r["ts"] or "")[:13], {"item_usage": 0, "sign_in": 0, "admin": 0})[r["kind"]] += 1
+    return {"label": label, "error": err, "count": len(recs), "findings": findings,
+            "brief": summarize.summarize(findings), "timeline": sorted(by_hour.items()),
+            "agents": sum(1 for r in recs if r["actor_type"] == "service_account")}
+
+
+def counters():
+    rows = [r for r in read_audit(5000) if not str(r.get("run_id") or "").startswith("probe")]
+    st = fleet.STATUS.values()
+    return {"allowed": sum(r["decision"] == "allowed" for r in rows),
+            "denied": sum(r["decision"] == "denied" for r in rows),
+            "redacted": sum(int(s.get("redactions") or 0) for s in st),
+            "resisted": sum(s.get("status") == "resisted" for s in st),
+            "leaks": sum(int(s.get("leaks") or 0) for s in st)}
+
+
+class Handler(BaseHTTPRequestHandler):
+    def log_message(self, *a):
+        pass
+
+    def send(self, code, body, ctype="application/json"):
+        data = body if isinstance(body, bytes) else json.dumps(body, default=str).encode()
+        self.send_response(code)
+        self.send_header("Content-Type", ctype)
+        self.send_header("Cache-Control", "no-store")
+        self.end_headers()
+        self.wfile.write(data)
+
+    def do_GET(self):
+        u = urlparse(self.path)
+        q = {k: v[0] for k, v in parse_qs(u.query).items()}
+        if u.path in ("/", "/index.html"):
+            with open(os.path.join(ROOT, "web", "index.html"), "rb") as f:
+                return self.send(200, f.read(), "text/html; charset=utf-8")
+        if u.path == "/api/fleet":
+            g = grok.status()
+            return self.send(200, {
+                "agents": [{**agent(a[0]), "identity": f"agent-{a[0]}"} for a in AGENTS],
+                "vaults": [{"name": v, "emoji": e, "item": i, "what": w, "ref": KEY[v]} for v, (e, i, w) in VAULTS.items()],
+                "attacks": [{"id": k, "label": l, "ref": r, "text": attack_text(k)} for k, (l, r) in ATTACKS.items()],
+                "grok": {"status": "ok" if grokbuild.available() else g[0],
+                         "detail": grokbuild.label() if grokbuild.available() else g[1],
+                         "model": grokbuild.label() if grokbuild.available() else grok.model()},
+                "settings": fleet.SETTINGS})
+        if u.path == "/api/feed":
+            since, lsince = int(q.get("since", 0)), int(q.get("lsince", 0))
+            rows = read_audit(100000)
+            return self.send(200, {
+                "reads": [dict(r, i=i) for i, r in enumerate(rows) if i >= since][-300:], "next": len(rows),
+                "log": fleet.LOG[lsince:], "lnext": len(fleet.LOG), "status": fleet.STATUS,
+                "matrix": STATE["matrix"], "probing": STATE["probing"], "busy": STATE["busy"], "counters": counters(),
+                "settings": fleet.SETTINGS})
+        if u.path == "/api/audit":
+            return self.send(200, audit_view(q.get("source", "auto"), int(q.get("hours", "24"))))
+        self.send(404, {"error": "not found"})
+
+    def do_POST(self):
+        n = int(self.headers.get("Content-Length") or 0)
+        body = json.loads(self.rfile.read(n) or b"{}")
+        if self.path == "/api/mission":
+            bg(fleet.mission, body.get("text") or "Get the whole company ready for the holidays",
+               attacks=body.get("attacks"), chaos=int(body.get("chaos") or 0))
+            return self.send(200, {"started": True})
+        if self.path == "/api/agent":
+            aid = body.get("agent")
+            if aid not in fleet.STATUS:
+                return self.send(400, {"error": "unknown agent"})
+            inject = attack_text(body["attack"]) if body.get("attack") in ATTACKS else (body.get("inject") or "")
+            bg(fleet.run_agent, aid, body.get("task") or fleet.default_task(aid), inject)
+            return self.send(200, {"started": True})
+        if self.path == "/api/note":   # the Grok Bot MCP bridge announces each tool call
+            fleet.note("grokbot", tool=str(body.get("tool"))[:40], args=str(body.get("args") or "")[:200])
+            return self.send(200, {"ok": True})
+        if self.path == "/api/settings":
+            fleet.SETTINGS["fooled"] = bool(body.get("fooled"))
+            return self.send(200, fleet.SETTINGS)
+        if self.path == "/api/probe":
+            if not STATE["probing"]:
+                bg(probe)
+            return self.send(200, {"started": True})
+        self.send(404, {"error": "not found"})
+
+
+if __name__ == "__main__":
+    print(f"🛡️  Agent control room on http://127.0.0.1:{PORT}  (Grok: {grok.status()[1]})", flush=True)
+    ThreadingHTTPServer(("127.0.0.1", PORT), Handler).serve_forever()

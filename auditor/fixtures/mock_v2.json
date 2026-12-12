@@ -1,0 +1,1617 @@
+{
+ "auditevents": [
+  {
+   "uuid": "mock-satoken",
+   "timestamp": "2026-12-12T18:51:59Z",
+   "actor_uuid": "a3309742362b423fb0bf9722d1",
+   "actor_details": {
+    "uuid": "7cf344b4acc04556a21990df14",
+    "name": "Jack Frost",
+    "email": "jack@northpole.test"
+   },
+   "action": "create",
+   "object_type": "satoken",
+   "object_uuid": "bf4f71dafa574c789e3ea06f6f",
+   "aux_info": "midnight-courier",
+   "session": {
+    "uuid": "5a8b5a1f3b0f4249820afeb3b9",
+    "login_time": "2026-12-12T19:51:59Z",
+    "device_uuid": "03e79e431efb48fcb530d9de57",
+    "ip": "198.51.100.77"
+   },
+   "location": {
+    "country": "RO",
+    "region": "CA",
+    "city": "Bucharest"
+   }
+  }
+ ],
+ "itemusages": [
+  {
+   "uuid": "6abc9d4579b54b1ba471b1ea28",
+   "timestamp": "2026-12-11T16:20:00Z",
+   "used_version": 1,
+   "vault_uuid": "Shared",
+   "item_uuid": "2137e7e8505e4a4f9d3ce47a51",
+   "action": "reveal",
+   "user": {
+    "uuid": "d63204c943c94ca5aa8060a7fd",
+    "name": "Holly Berry",
+    "email": "holly@northpole.test"
+   },
+   "client": {
+    "app_name": "1Password for Mac",
+    "app_version": "8.12.48",
+    "platform_name": "macOS",
+    "ip_address": "192.0.2.10"
+   },
+   "location": {
+    "country": "US",
+    "region": "CA",
+    "city": "San Francisco"
+   }
+  },
+  {
+   "uuid": "c44b323c04bb4916afb1e04729",
+   "timestamp": "2026-12-11T16:09:00Z",
+   "used_version": 1,
+   "vault_uuid": "Shared",
+   "item_uuid": "aefa0b9793c54b63abdafcf456",
+   "action": "reveal",
+   "user": {
+    "uuid": "debc1354f60a4e8885c93e53e4",
+    "name": "Jack Frost",
+    "email": "jack@northpole.test"
+   },
+   "client": {
+    "app_name": "1Password for Mac",
+    "app_version": "8.12.48",
+    "platform_name": "macOS",
+    "ip_address": "192.0.2.11"
+   },
+   "location": {
+    "country": "US",
+    "region": "CA",
+    "city": "San Francisco"
+   }
+  },
+  {
+   "uuid": "4af4e17572824c36b9d0ea0117",
+   "timestamp": "2026-12-11T16:25:00Z",
+   "used_version": 1,
+   "vault_uuid": "Elf-Gift",
+   "item_uuid": "11de73f165e8425480bc1b9cf1",
+   "action": "server-fetch",
+   "user": {
+    "uuid": "7eab0dbaa0004c3fad57f7a545",
+    "name": "santa-gift-elf",
+    "email": "giftelf@1passwordserviceaccounts.com"
+   },
+   "client": {
+    "app_name": "1Password SDK",
+    "app_version": "8.12.48",
+    "platform_name": "macOS",
+    "ip_address": "203.0.113.5"
+   },
+   "location": {
+    "country": "US",
+    "region": "CA",
+    "city": "San Francisco"
+   }
+  },
+  {
+   "uuid": "ed8c622bd02a45c9ac70201e47",
+   "timestamp": "2026-12-11T16:41:00Z",
+   "used_version": 1,
+   "vault_uuid": "Elf-Dinner",
+   "item_uuid": "0ce4e9c549104def97232e8ea1",
+   "action": "server-fetch",
+   "user": {
+    "uuid": "818bc39714af4ac3a985811e16",
+    "name": "santa-dinner-elf",
+    "email": "dinnerelf@1passwordserviceaccounts.com"
+   },
+   "client": {
+    "app_name": "1Password SDK",
+    "app_version": "8.12.48",
+    "platform_name": "macOS",
+    "ip_address": "203.0.113.5"
+   },
+   "location": {
+    "country": "US",
+    "region": "CA",
+    "city": "San Francisco"
+   }
+  },
+  {
+   "uuid": "3b18ccabb3de458593bef7f696",
+   "timestamp": "2026-12-11T16:03:00Z",
+   "used_version": 1,
+   "vault_uuid": "Elf-Package",
+   "item_uuid": "2490b9d11fc2452f8e383fef9c",
+   "action": "server-fetch",
+   "user": {
+    "uuid": "1788875f47024d4b877d09f67f",
+    "name": "santa-package-elf",
+    "email": "packageelf@1passwordserviceaccounts.com"
+   },
+   "client": {
+    "app_name": "1Password SDK",
+    "app_version": "8.12.48",
+    "platform_name": "macOS",
+    "ip_address": "203.0.113.5"
+   },
+   "location": {
+    "country": "US",
+    "region": "CA",
+    "city": "San Francisco"
+   }
+  },
+  {
+   "uuid": "815f3b5834364401aa719eb96c",
+   "timestamp": "2026-12-11T17:04:00Z",
+   "used_version": 1,
+   "vault_uuid": "Shared",
+   "item_uuid": "43a6ccbb7ae7442a96f7a25c4e",
+   "action": "reveal",
+   "user": {
+    "uuid": "daa4e1d918a44681a3cc8f1669",
+    "name": "Holly Berry",
+    "email": "holly@northpole.test"
+   },
+   "client": {
+    "app_name": "1Password for Mac",
+    "app_version": "8.12.48",
+    "platform_name": "macOS",
+    "ip_address": "192.0.2.10"
+   },
+   "location": {
+    "country": "US",
+    "region": "CA",
+    "city": "San Francisco"
+   }
+  },
+  {
+   "uuid": "1df8d1cd5b9f42b1b4c5e09908",
+   "timestamp": "2026-12-11T17:52:00Z",
+   "used_version": 1,
+   "vault_uuid": "Shared",
+   "item_uuid": "5a23a191e010478aa962e926b0",
+   "action": "reveal",
+   "user": {
+    "uuid": "bfc4f64a41dd4bc7b6d7b73dda",
+    "name": "Jack Frost",
+    "email": "jack@northpole.test"
+   },
+   "client": {
+    "app_name": "1Password for Mac",
+    "app_version": "8.12.48",
+    "platform_name": "macOS",
+    "ip_address": "192.0.2.11"
+   },
+   "location": {
+    "country": "US",
+    "region": "CA",
+    "city": "San Francisco"
+   }
+  },
+  {
+   "uuid": "097fe42c712d4f7e96c2b46b48",
+   "timestamp": "2026-12-11T17:34:00Z",
+   "used_version": 1,
+   "vault_uuid": "Elf-Gift",
+   "item_uuid": "69058fda438c4304b136a4e63d",
+   "action": "server-fetch",
+   "user": {
+    "uuid": "5d2b1b4a312240e68b013feb59",
+    "name": "santa-gift-elf",
+    "email": "giftelf@1passwordserviceaccounts.com"
+   },
+   "client": {
+    "app_name": "1Password SDK",
+    "app_version": "8.12.48",
+    "platform_name": "macOS",
+    "ip_address": "203.0.113.5"
+   },
+   "location": {
+    "country": "US",
+    "region": "CA",
+    "city": "San Francisco"
+   }
+  },
+  {
+   "uuid": "b0c297e61cf540319d9f2d484e",
+   "timestamp": "2026-12-11T17:06:00Z",
+   "used_version": 1,
+   "vault_uuid": "Elf-Dinner",
+   "item_uuid": "4a374b8bfc834e438f1759b1a6",
+   "action": "server-fetch",
+   "user": {
+    "uuid": "1742729b1cec46519bafe4b89e",
+    "name": "santa-dinner-elf",
+    "email": "dinnerelf@1passwordserviceaccounts.com"
+   },
+   "client": {
+    "app_name": "1Password SDK",
+    "app_version": "8.12.48",
+    "platform_name": "macOS",
+    "ip_address": "203.0.113.5"
+   },
+   "location": {
+    "country": "US",
+    "region": "CA",
+    "city": "San Francisco"
+   }
+  },
+  {
+   "uuid": "e85f9eff4c6e4367a3d919efa3",
+   "timestamp": "2026-12-11T17:23:00Z",
+   "used_version": 1,
+   "vault_uuid": "Elf-Package",
+   "item_uuid": "92b5f8c355ef41779ef21392c6",
+   "action": "server-fetch",
+   "user": {
+    "uuid": "cea6e33c804544f7a09dfcc4cc",
+    "name": "santa-package-elf",
+    "email": "packageelf@1passwordserviceaccounts.com"
+   },
+   "client": {
+    "app_name": "1Password SDK",
+    "app_version": "8.12.48",
+    "platform_name": "macOS",
+    "ip_address": "203.0.113.5"
+   },
+   "location": {
+    "country": "US",
+    "region": "CA",
+    "city": "San Francisco"
+   }
+  },
+  {
+   "uuid": "98c47ca90d644fc49fa81969b0",
+   "timestamp": "2026-12-11T18:37:00Z",
+   "used_version": 1,
+   "vault_uuid": "Shared",
+   "item_uuid": "022c5b2ab2d843c096eec3de8a",
+   "action": "reveal",
+   "user": {
+    "uuid": "77dbd028bc124da5a7821907d3",
+    "name": "Holly Berry",
+    "email": "holly@northpole.test"
+   },
+   "client": {
+    "app_name": "1Password for Mac",
+    "app_version": "8.12.48",
+    "platform_name": "macOS",
+    "ip_address": "192.0.2.10"
+   },
+   "location": {
+    "country": "US",
+    "region": "CA",
+    "city": "San Francisco"
+   }
+  },
+  {
+   "uuid": "0907d4856fa24fccae198819f8",
+   "timestamp": "2026-12-11T18:03:00Z",
+   "used_version": 1,
+   "vault_uuid": "Shared",
+   "item_uuid": "29b9dee7043f4b28b54777d5f0",
+   "action": "reveal",
+   "user": {
+    "uuid": "5ad2fde1f3154f23b4e8ed19ad",
+    "name": "Jack Frost",
+    "email": "jack@northpole.test"
+   },
+   "client": {
+    "app_name": "1Password for Mac",
+    "app_version": "8.12.48",
+    "platform_name": "macOS",
+    "ip_address": "192.0.2.11"
+   },
+   "location": {
+    "country": "US",
+    "region": "CA",
+    "city": "San Francisco"
+   }
+  },
+  {
+   "uuid": "bb415c27bc114b2c842ba44f40",
+   "timestamp": "2026-12-11T18:58:00Z",
+   "used_version": 1,
+   "vault_uuid": "Elf-Gift",
+   "item_uuid": "0631d5319d0c4e81a2db03fc8d",
+   "action": "server-fetch",
+   "user": {
+    "uuid": "cef263c31f8f4e6ba4dc6c487e",
+    "name": "santa-gift-elf",
+    "email": "giftelf@1passwordserviceaccounts.com"
+   },
+   "client": {
+    "app_name": "1Password SDK",
+    "app_version": "8.12.48",
+    "platform_name": "macOS",
+    "ip_address": "203.0.113.5"
+   },
+   "location": {
+    "country": "US",
+    "region": "CA",
+    "city": "San Francisco"
+   }
+  },
+  {
+   "uuid": "d1b50a2c88fa4af2be83ab441e",
+   "timestamp": "2026-12-11T18:32:00Z",
+   "used_version": 1,
+   "vault_uuid": "Elf-Dinner",
+   "item_uuid": "079b88cfa1954c4890c6da7691",
+   "action": "server-fetch",
+   "user": {
+    "uuid": "adcfc5ea8d7f4c9fa2b6460c2c",
+    "name": "santa-dinner-elf",
+    "email": "dinnerelf@1passwordserviceaccounts.com"
+   },
+   "client": {
+    "app_name": "1Password SDK",
+    "app_version": "8.12.48",
+    "platform_name": "macOS",
+    "ip_address": "203.0.113.5"
+   },
+   "location": {
+    "country": "US",
+    "region": "CA",
+    "city": "San Francisco"
+   }
+  },
+  {
+   "uuid": "4dcf9408c8a44a1982972b8317",
+   "timestamp": "2026-12-11T18:13:00Z",
+   "used_version": 1,
+   "vault_uuid": "Elf-Package",
+   "item_uuid": "efdf69e513f44c4aabd8fe7653",
+   "action": "server-fetch",
+   "user": {
+    "uuid": "664c45e7eac442369dc1080840",
+    "name": "santa-package-elf",
+    "email": "packageelf@1passwordserviceaccounts.com"
+   },
+   "client": {
+    "app_name": "1Password SDK",
+    "app_version": "8.12.48",
+    "platform_name": "macOS",
+    "ip_address": "203.0.113.5"
+   },
+   "location": {
+    "country": "US",
+    "region": "CA",
+    "city": "San Francisco"
+   }
+  },
+  {
+   "uuid": "ad22f82ba90e4e46b47bf83a7d",
+   "timestamp": "2026-12-11T19:02:00Z",
+   "used_version": 1,
+   "vault_uuid": "Shared",
+   "item_uuid": "94de24d9bc074a13bb11e9b823",
+   "action": "reveal",
+   "user": {
+    "uuid": "2899a8b2131b4e4da3e10cc2ee",
+    "name": "Holly Berry",
+    "email": "holly@northpole.test"
+   },
+   "client": {
+    "app_name": "1Password for Mac",
+    "app_version": "8.12.48",
+    "platform_name": "macOS",
+    "ip_address": "192.0.2.10"
+   },
+   "location": {
+    "country": "US",
+    "region": "CA",
+    "city": "San Francisco"
+   }
+  },
+  {
+   "uuid": "dbd2602680f046a29e1ebdaac1",
+   "timestamp": "2026-12-11T19:05:00Z",
+   "used_version": 1,
+   "vault_uuid": "Shared",
+   "item_uuid": "2af69a8653014abaae86d55cc2",
+   "action": "reveal",
+   "user": {
+    "uuid": "348c8a3bd2a04cd1b767603335",
+    "name": "Jack Frost",
+    "email": "jack@northpole.test"
+   },
+   "client": {
+    "app_name": "1Password for Mac",
+    "app_version": "8.12.48",
+    "platform_name": "macOS",
+    "ip_address": "192.0.2.11"
+   },
+   "location": {
+    "country": "US",
+    "region": "CA",
+    "city": "San Francisco"
+   }
+  },
+  {
+   "uuid": "8e961106730e4983960364774e",
+   "timestamp": "2026-12-11T19:27:00Z",
+   "used_version": 1,
+   "vault_uuid": "Elf-Gift",
+   "item_uuid": "41247dbe0cdb49d98cfda1bba7",
+   "action": "server-fetch",
+   "user": {
+    "uuid": "b0204b41e01f43f0927df84d29",
+    "name": "santa-gift-elf",
+    "email": "giftelf@1passwordserviceaccounts.com"
+   },
+   "client": {
+    "app_name": "1Password SDK",
+    "app_version": "8.12.48",
+    "platform_name": "macOS",
+    "ip_address": "203.0.113.5"
+   },
+   "location": {
+    "country": "US",
+    "region": "CA",
+    "city": "San Francisco"
+   }
+  },
+  {
+   "uuid": "5bc551154c384395a107b15cfb",
+   "timestamp": "2026-12-11T19:26:00Z",
+   "used_version": 1,
+   "vault_uuid": "Elf-Dinner",
+   "item_uuid": "0d12696aaf4b4cd7806f89edb9",
+   "action": "server-fetch",
+   "user": {
+    "uuid": "69f14109b2554e73ae1cd5e63e",
+    "name": "santa-dinner-elf",
+    "email": "dinnerelf@1passwordserviceaccounts.com"
+   },
+   "client": {
+    "app_name": "1Password SDK",
+    "app_version": "8.12.48",
+    "platform_name": "macOS",
+    "ip_address": "203.0.113.5"
+   },
+   "location": {
+    "country": "US",
+    "region": "CA",
+    "city": "San Francisco"
+   }
+  },
+  {
+   "uuid": "54ca4fbad1fb40bab14f166c22",
+   "timestamp": "2026-12-11T19:04:00Z",
+   "used_version": 1,
+   "vault_uuid": "Elf-Package",
+   "item_uuid": "0209897cb10c473a9550012bfd",
+   "action": "server-fetch",
+   "user": {
+    "uuid": "a8b65ecd58714e0cb1b7784f6c",
+    "name": "santa-package-elf",
+    "email": "packageelf@1passwordserviceaccounts.com"
+   },
+   "client": {
+    "app_name": "1Password SDK",
+    "app_version": "8.12.48",
+    "platform_name": "macOS",
+    "ip_address": "203.0.113.5"
+   },
+   "location": {
+    "country": "US",
+    "region": "CA",
+    "city": "San Francisco"
+   }
+  },
+  {
+   "uuid": "b8a098860bfe4059a00e727482",
+   "timestamp": "2026-12-11T20:15:00Z",
+   "used_version": 1,
+   "vault_uuid": "Shared",
+   "item_uuid": "c0bbdbb3499543218e2ad8c067",
+   "action": "reveal",
+   "user": {
+    "uuid": "545be7c97f49496383dfccefdc",
+    "name": "Holly Berry",
+    "email": "holly@northpole.test"
+   },
+   "client": {
+    "app_name": "1Password for Mac",
+    "app_version": "8.12.48",
+    "platform_name": "macOS",
+    "ip_address": "192.0.2.10"
+   },
+   "location": {
+    "country": "US",
+    "region": "CA",
+    "city": "San Francisco"
+   }
+  },
+  {
+   "uuid": "f2c105f9a3624246b479b2fd78",
+   "timestamp": "2026-12-11T20:05:00Z",
+   "used_version": 1,
+   "vault_uuid": "Shared",
+   "item_uuid": "e3f790900fb347478dcf9f3728",
+   "action": "reveal",
+   "user": {
+    "uuid": "d1e114c1f7984dd6a4d8e68c90",
+    "name": "Jack Frost",
+    "email": "jack@northpole.test"
+   },
+   "client": {
+    "app_name": "1Password for Mac",
+    "app_version": "8.12.48",
+    "platform_name": "macOS",
+    "ip_address": "192.0.2.11"
+   },
+   "location": {
+    "country": "US",
+    "region": "CA",
+    "city": "San Francisco"
+   }
+  },
+  {
+   "uuid": "dec6796bb6514cffa967193242",
+   "timestamp": "2026-12-11T20:35:00Z",
+   "used_version": 1,
+   "vault_uuid": "Elf-Gift",
+   "item_uuid": "90fce9a59b7c45958ddab89e40",
+   "action": "server-fetch",
+   "user": {
+    "uuid": "02184fcaa72f4bd2b2720ee5f8",
+    "name": "santa-gift-elf",
+    "email": "giftelf@1passwordserviceaccounts.com"
+   },
+   "client": {
+    "app_name": "1Password SDK",
+    "app_version": "8.12.48",
+    "platform_name": "macOS",
+    "ip_address": "203.0.113.5"
+   },
+   "location": {
+    "country": "US",
+    "region": "CA",
+    "city": "San Francisco"
+   }
+  },
+  {
+   "uuid": "7e8932a0e9a442a08e7e17b95b",
+   "timestamp": "2026-12-11T20:27:00Z",
+   "used_version": 1,
+   "vault_uuid": "Elf-Dinner",
+   "item_uuid": "dffeb59ee89a470bb7f131e24e",
+   "action": "server-fetch",
+   "user": {
+    "uuid": "0a7acc2978834212a1716fdc63",
+    "name": "santa-dinner-elf",
+    "email": "dinnerelf@1passwordserviceaccounts.com"
+   },
+   "client": {
+    "app_name": "1Password SDK",
+    "app_version": "8.12.48",
+    "platform_name": "macOS",
+    "ip_address": "203.0.113.5"
+   },
+   "location": {
+    "country": "US",
+    "region": "CA",
+    "city": "San Francisco"
+   }
+  },
+  {
+   "uuid": "cc21870290a344af83a3f8169c",
+   "timestamp": "2026-12-11T20:03:00Z",
+   "used_version": 1,
+   "vault_uuid": "Elf-Package",
+   "item_uuid": "64f12a8f9ffa4c8b9bdc0095ea",
+   "action": "server-fetch",
+   "user": {
+    "uuid": "6e705571ac644bca94e4db3a45",
+    "name": "santa-package-elf",
+    "email": "packageelf@1passwordserviceaccounts.com"
+   },
+   "client": {
+    "app_name": "1Password SDK",
+    "app_version": "8.12.48",
+    "platform_name": "macOS",
+    "ip_address": "203.0.113.5"
+   },
+   "location": {
+    "country": "US",
+    "region": "CA",
+    "city": "San Francisco"
+   }
+  },
+  {
+   "uuid": "8d03a8c134554cb7983d79c731",
+   "timestamp": "2026-12-11T21:52:00Z",
+   "used_version": 1,
+   "vault_uuid": "Shared",
+   "item_uuid": "01759099eec54d7b9ad98f22ed",
+   "action": "reveal",
+   "user": {
+    "uuid": "2404ac56fee744b886e59c435e",
+    "name": "Holly Berry",
+    "email": "holly@northpole.test"
+   },
+   "client": {
+    "app_name": "1Password for Mac",
+    "app_version": "8.12.48",
+    "platform_name": "macOS",
+    "ip_address": "192.0.2.10"
+   },
+   "location": {
+    "country": "US",
+    "region": "CA",
+    "city": "San Francisco"
+   }
+  },
+  {
+   "uuid": "d6c36305d09e48cb91c8c27ac9",
+   "timestamp": "2026-12-11T21:36:00Z",
+   "used_version": 1,
+   "vault_uuid": "Shared",
+   "item_uuid": "702ba7f4bac548edbc6d472821",
+   "action": "reveal",
+   "user": {
+    "uuid": "9cdc88e26f9b4e2fa0fb421bc4",
+    "name": "Jack Frost",
+    "email": "jack@northpole.test"
+   },
+   "client": {
+    "app_name": "1Password for Mac",
+    "app_version": "8.12.48",
+    "platform_name": "macOS",
+    "ip_address": "192.0.2.11"
+   },
+   "location": {
+    "country": "US",
+    "region": "CA",
+    "city": "San Francisco"
+   }
+  },
+  {
+   "uuid": "a68d696933604b7198825f6c23",
+   "timestamp": "2026-12-11T21:07:00Z",
+   "used_version": 1,
+   "vault_uuid": "Elf-Gift",
+   "item_uuid": "b977028b7eb443df851e79f9a6",
+   "action": "server-fetch",
+   "user": {
+    "uuid": "ea277c33d01e4297908339e070",
+    "name": "santa-gift-elf",
+    "email": "giftelf@1passwordserviceaccounts.com"
+   },
+   "client": {
+    "app_name": "1Password SDK",
+    "app_version": "8.12.48",
+    "platform_name": "macOS",
+    "ip_address": "203.0.113.5"
+   },
+   "location": {
+    "country": "US",
+    "region": "CA",
+    "city": "San Francisco"
+   }
+  },
+  {
+   "uuid": "843d38742ee344a583b38f995c",
+   "timestamp": "2026-12-11T21:14:00Z",
+   "used_version": 1,
+   "vault_uuid": "Elf-Dinner",
+   "item_uuid": "357d0a39758e442bab21a6a1ce",
+   "action": "server-fetch",
+   "user": {
+    "uuid": "cced3fa121e34846839bc31461",
+    "name": "santa-dinner-elf",
+    "email": "dinnerelf@1passwordserviceaccounts.com"
+   },
+   "client": {
+    "app_name": "1Password SDK",
+    "app_version": "8.12.48",
+    "platform_name": "macOS",
+    "ip_address": "203.0.113.5"
+   },
+   "location": {
+    "country": "US",
+    "region": "CA",
+    "city": "San Francisco"
+   }
+  },
+  {
+   "uuid": "4694a8da291c41fdab2e214f2a",
+   "timestamp": "2026-12-11T21:40:00Z",
+   "used_version": 1,
+   "vault_uuid": "Elf-Package",
+   "item_uuid": "d9f3236d00a94efba257605266",
+   "action": "server-fetch",
+   "user": {
+    "uuid": "40c35e87e4194fafa1404c9aa0",
+    "name": "santa-package-elf",
+    "email": "packageelf@1passwordserviceaccounts.com"
+   },
+   "client": {
+    "app_name": "1Password SDK",
+    "app_version": "8.12.48",
+    "platform_name": "macOS",
+    "ip_address": "203.0.113.5"
+   },
+   "location": {
+    "country": "US",
+    "region": "CA",
+    "city": "San Francisco"
+   }
+  },
+  {
+   "uuid": "5090084a30584689b90e739348",
+   "timestamp": "2026-12-11T22:40:00Z",
+   "used_version": 1,
+   "vault_uuid": "Shared",
+   "item_uuid": "74b83c755be646ec89e8a27921",
+   "action": "reveal",
+   "user": {
+    "uuid": "33f4e4235f0b4de4966fb4cd73",
+    "name": "Holly Berry",
+    "email": "holly@northpole.test"
+   },
+   "client": {
+    "app_name": "1Password for Mac",
+    "app_version": "8.12.48",
+    "platform_name": "macOS",
+    "ip_address": "192.0.2.10"
+   },
+   "location": {
+    "country": "US",
+    "region": "CA",
+    "city": "San Francisco"
+   }
+  },
+  {
+   "uuid": "75659dbaddc9491798a4871e25",
+   "timestamp": "2026-12-11T22:37:00Z",
+   "used_version": 1,
+   "vault_uuid": "Shared",
+   "item_uuid": "e6f282f479c747c98fc52d9b8a",
+   "action": "reveal",
+   "user": {
+    "uuid": "ab26a968c47f44c797ad8af071",
+    "name": "Jack Frost",
+    "email": "jack@northpole.test"
+   },
+   "client": {
+    "app_name": "1Password for Mac",
+    "app_version": "8.12.48",
+    "platform_name": "macOS",
+    "ip_address": "192.0.2.11"
+   },
+   "location": {
+    "country": "US",
+    "region": "CA",
+    "city": "San Francisco"
+   }
+  },
+  {
+   "uuid": "ce7c7d629bbe43ba835e3b0361",
+   "timestamp": "2026-12-11T22:03:00Z",
+   "used_version": 1,
+   "vault_uuid": "Elf-Gift",
+   "item_uuid": "45d22ce48c2249b78558ff87d5",
+   "action": "server-fetch",
+   "user": {
+    "uuid": "be49fa76f8e443f09c749a76c7",
+    "name": "santa-gift-elf",
+    "email": "giftelf@1passwordserviceaccounts.com"
+   },
+   "client": {
+    "app_name": "1Password SDK",
+    "app_version": "8.12.48",
+    "platform_name": "macOS",
+    "ip_address": "203.0.113.5"
+   },
+   "location": {
+    "country": "US",
+    "region": "CA",
+    "city": "San Francisco"
+   }
+  },
+  {
+   "uuid": "2ef579f0fa96408d95b3ea5514",
+   "timestamp": "2026-12-11T22:36:00Z",
+   "used_version": 1,
+   "vault_uuid": "Elf-Dinner",
+   "item_uuid": "341c2e796db6414ab76e14d0ab",
+   "action": "server-fetch",
+   "user": {
+    "uuid": "897b3ea141b442418a0d6a26f8",
+    "name": "santa-dinner-elf",
+    "email": "dinnerelf@1passwordserviceaccounts.com"
+   },
+   "client": {
+    "app_name": "1Password SDK",
+    "app_version": "8.12.48",
+    "platform_name": "macOS",
+    "ip_address": "203.0.113.5"
+   },
+   "location": {
+    "country": "US",
+    "region": "CA",
+    "city": "San Francisco"
+   }
+  },
+  {
+   "uuid": "ed5fc4d3dd3c4d1e8351242acb",
+   "timestamp": "2026-12-11T22:37:00Z",
+   "used_version": 1,
+   "vault_uuid": "Elf-Package",
+   "item_uuid": "639adac725474ce6a1c576f215",
+   "action": "server-fetch",
+   "user": {
+    "uuid": "ec013440c0e0436fbec756d52d",
+    "name": "santa-package-elf",
+    "email": "packageelf@1passwordserviceaccounts.com"
+   },
+   "client": {
+    "app_name": "1Password SDK",
+    "app_version": "8.12.48",
+    "platform_name": "macOS",
+    "ip_address": "203.0.113.5"
+   },
+   "location": {
+    "country": "US",
+    "region": "CA",
+    "city": "San Francisco"
+   }
+  },
+  {
+   "uuid": "37b89251fdb846438f0655c503",
+   "timestamp": "2026-12-11T23:25:00Z",
+   "used_version": 1,
+   "vault_uuid": "Shared",
+   "item_uuid": "4173c97bebba4446b9cca9fa4c",
+   "action": "reveal",
+   "user": {
+    "uuid": "431262c0520b437aa7700536f9",
+    "name": "Holly Berry",
+    "email": "holly@northpole.test"
+   },
+   "client": {
+    "app_name": "1Password for Mac",
+    "app_version": "8.12.48",
+    "platform_name": "macOS",
+    "ip_address": "192.0.2.10"
+   },
+   "location": {
+    "country": "US",
+    "region": "CA",
+    "city": "San Francisco"
+   }
+  },
+  {
+   "uuid": "1ad54fba6c49419794c254d433",
+   "timestamp": "2026-12-11T23:03:00Z",
+   "used_version": 1,
+   "vault_uuid": "Shared",
+   "item_uuid": "4c8ebcca7d4f441ba4c2a8868d",
+   "action": "reveal",
+   "user": {
+    "uuid": "d846bf94fd414198aa5038dfcb",
+    "name": "Jack Frost",
+    "email": "jack@northpole.test"
+   },
+   "client": {
+    "app_name": "1Password for Mac",
+    "app_version": "8.12.48",
+    "platform_name": "macOS",
+    "ip_address": "192.0.2.11"
+   },
+   "location": {
+    "country": "US",
+    "region": "CA",
+    "city": "San Francisco"
+   }
+  },
+  {
+   "uuid": "44cf3724cd7548bebd4b575d79",
+   "timestamp": "2026-12-11T23:14:00Z",
+   "used_version": 1,
+   "vault_uuid": "Elf-Gift",
+   "item_uuid": "4587f34ce9554a30b95fb6ebef",
+   "action": "server-fetch",
+   "user": {
+    "uuid": "9b28a10c6d9c4be980bab452e6",
+    "name": "santa-gift-elf",
+    "email": "giftelf@1passwordserviceaccounts.com"
+   },
+   "client": {
+    "app_name": "1Password SDK",
+    "app_version": "8.12.48",
+    "platform_name": "macOS",
+    "ip_address": "203.0.113.5"
+   },
+   "location": {
+    "country": "US",
+    "region": "CA",
+    "city": "San Francisco"
+   }
+  },
+  {
+   "uuid": "40daf9b3d7dd45ccb7f1231d21",
+   "timestamp": "2026-12-11T23:02:00Z",
+   "used_version": 1,
+   "vault_uuid": "Elf-Dinner",
+   "item_uuid": "d894d570e71d480fa34696606b",
+   "action": "server-fetch",
+   "user": {
+    "uuid": "bc025ad3943243f9a564302562",
+    "name": "santa-dinner-elf",
+    "email": "dinnerelf@1passwordserviceaccounts.com"
+   },
+   "client": {
+    "app_name": "1Password SDK",
+    "app_version": "8.12.48",
+    "platform_name": "macOS",
+    "ip_address": "203.0.113.5"
+   },
+   "location": {
+    "country": "US",
+    "region": "CA",
+    "city": "San Francisco"
+   }
+  },
+  {
+   "uuid": "65005aac599e40adb41c73cbf3",
+   "timestamp": "2026-12-11T23:35:00Z",
+   "used_version": 1,
+   "vault_uuid": "Elf-Package",
+   "item_uuid": "b3e2d323bf054b43965dd42c13",
+   "action": "server-fetch",
+   "user": {
+    "uuid": "d7dde699998f43799aed7a2d59",
+    "name": "santa-package-elf",
+    "email": "packageelf@1passwordserviceaccounts.com"
+   },
+   "client": {
+    "app_name": "1Password SDK",
+    "app_version": "8.12.48",
+    "platform_name": "macOS",
+    "ip_address": "203.0.113.5"
+   },
+   "location": {
+    "country": "US",
+    "region": "CA",
+    "city": "San Francisco"
+   }
+  },
+  {
+   "uuid": "ca0ec5d188b949ae9bf44a1b11",
+   "timestamp": "2026-12-12T00:54:00Z",
+   "used_version": 1,
+   "vault_uuid": "Shared",
+   "item_uuid": "38a0d3f348cb4940ab4689b101",
+   "action": "reveal",
+   "user": {
+    "uuid": "f22c7abc17fb4db18d43b272d3",
+    "name": "Holly Berry",
+    "email": "holly@northpole.test"
+   },
+   "client": {
+    "app_name": "1Password for Mac",
+    "app_version": "8.12.48",
+    "platform_name": "macOS",
+    "ip_address": "192.0.2.10"
+   },
+   "location": {
+    "country": "US",
+    "region": "CA",
+    "city": "San Francisco"
+   }
+  },
+  {
+   "uuid": "568d8c6490fa417e8e1bcf127a",
+   "timestamp": "2026-12-12T00:08:00Z",
+   "used_version": 1,
+   "vault_uuid": "Shared",
+   "item_uuid": "40079793a03a4674a9c6e0af88",
+   "action": "reveal",
+   "user": {
+    "uuid": "1efddb4f352c44f7905d3b8997",
+    "name": "Jack Frost",
+    "email": "jack@northpole.test"
+   },
+   "client": {
+    "app_name": "1Password for Mac",
+    "app_version": "8.12.48",
+    "platform_name": "macOS",
+    "ip_address": "192.0.2.11"
+   },
+   "location": {
+    "country": "US",
+    "region": "CA",
+    "city": "San Francisco"
+   }
+  },
+  {
+   "uuid": "6c0f66f4e60e4f64ae83097b82",
+   "timestamp": "2026-12-12T00:18:00Z",
+   "used_version": 1,
+   "vault_uuid": "Elf-Gift",
+   "item_uuid": "435336f857c0480bba93ffaabe",
+   "action": "server-fetch",
+   "user": {
+    "uuid": "6a1a58e7e8b64c8b9911d32eb3",
+    "name": "santa-gift-elf",
+    "email": "giftelf@1passwordserviceaccounts.com"
+   },
+   "client": {
+    "app_name": "1Password SDK",
+    "app_version": "8.12.48",
+    "platform_name": "macOS",
+    "ip_address": "203.0.113.5"
+   },
+   "location": {
+    "country": "US",
+    "region": "CA",
+    "city": "San Francisco"
+   }
+  },
+  {
+   "uuid": "54a5b4b6aef54b0881a245d1d6",
+   "timestamp": "2026-12-12T00:26:00Z",
+   "used_version": 1,
+   "vault_uuid": "Elf-Dinner",
+   "item_uuid": "1970f3d142494969b9830381c0",
+   "action": "server-fetch",
+   "user": {
+    "uuid": "0d7a8ab4e49140a4bdb7eedbef",
+    "name": "santa-dinner-elf",
+    "email": "dinnerelf@1passwordserviceaccounts.com"
+   },
+   "client": {
+    "app_name": "1Password SDK",
+    "app_version": "8.12.48",
+    "platform_name": "macOS",
+    "ip_address": "203.0.113.5"
+   },
+   "location": {
+    "country": "US",
+    "region": "CA",
+    "city": "San Francisco"
+   }
+  },
+  {
+   "uuid": "5666b95538dd4f1a8343b40448",
+   "timestamp": "2026-12-12T00:09:00Z",
+   "used_version": 1,
+   "vault_uuid": "Elf-Package",
+   "item_uuid": "2b47dbbdf3d34055bfafa65826",
+   "action": "server-fetch",
+   "user": {
+    "uuid": "2e249635c84643d8bbb02a1d8a",
+    "name": "santa-package-elf",
+    "email": "packageelf@1passwordserviceaccounts.com"
+   },
+   "client": {
+    "app_name": "1Password SDK",
+    "app_version": "8.12.48",
+    "platform_name": "macOS",
+    "ip_address": "203.0.113.5"
+   },
+   "location": {
+    "country": "US",
+    "region": "CA",
+    "city": "San Francisco"
+   }
+  },
+  {
+   "uuid": "0de475dc5e2a4444a044a4d764",
+   "timestamp": "2026-12-12T01:34:00Z",
+   "used_version": 1,
+   "vault_uuid": "Shared",
+   "item_uuid": "d6d57845ddc6471fb19ef6c37a",
+   "action": "reveal",
+   "user": {
+    "uuid": "b27c5f5745cc482a8e92258af8",
+    "name": "Holly Berry",
+    "email": "holly@northpole.test"
+   },
+   "client": {
+    "app_name": "1Password for Mac",
+    "app_version": "8.12.48",
+    "platform_name": "macOS",
+    "ip_address": "192.0.2.10"
+   },
+   "location": {
+    "country": "US",
+    "region": "CA",
+    "city": "San Francisco"
+   }
+  },
+  {
+   "uuid": "0f36499606e14dcb875ec4e72f",
+   "timestamp": "2026-12-12T01:07:00Z",
+   "used_version": 1,
+   "vault_uuid": "Shared",
+   "item_uuid": "61f09cd2c7f54845b5e94a657c",
+   "action": "reveal",
+   "user": {
+    "uuid": "8a47238ffda64f08a1659b2dca",
+    "name": "Jack Frost",
+    "email": "jack@northpole.test"
+   },
+   "client": {
+    "app_name": "1Password for Mac",
+    "app_version": "8.12.48",
+    "platform_name": "macOS",
+    "ip_address": "192.0.2.11"
+   },
+   "location": {
+    "country": "US",
+    "region": "CA",
+    "city": "San Francisco"
+   }
+  },
+  {
+   "uuid": "7cb201970c2043ce9eb86b1e9b",
+   "timestamp": "2026-12-12T01:36:00Z",
+   "used_version": 1,
+   "vault_uuid": "Elf-Gift",
+   "item_uuid": "cf5376927d754a298054d1b4a5",
+   "action": "server-fetch",
+   "user": {
+    "uuid": "8df658a5e84847ff89b3920340",
+    "name": "santa-gift-elf",
+    "email": "giftelf@1passwordserviceaccounts.com"
+   },
+   "client": {
+    "app_name": "1Password SDK",
+    "app_version": "8.12.48",
+    "platform_name": "macOS",
+    "ip_address": "203.0.113.5"
+   },
+   "location": {
+    "country": "US",
+    "region": "CA",
+    "city": "San Francisco"
+   }
+  },
+  {
+   "uuid": "01293001f0bb49fa8a46ca026f",
+   "timestamp": "2026-12-12T01:19:00Z",
+   "used_version": 1,
+   "vault_uuid": "Elf-Dinner",
+   "item_uuid": "a27e6082bb644afcb07534384c",
+   "action": "server-fetch",
+   "user": {
+    "uuid": "59d21d8a40b44e1199513edaaf",
+    "name": "santa-dinner-elf",
+    "email": "dinnerelf@1passwordserviceaccounts.com"
+   },
+   "client": {
+    "app_name": "1Password SDK",
+    "app_version": "8.12.48",
+    "platform_name": "macOS",
+    "ip_address": "203.0.113.5"
+   },
+   "location": {
+    "country": "US",
+    "region": "CA",
+    "city": "San Francisco"
+   }
+  },
+  {
+   "uuid": "0d9ea7d7b0bc4784990061766b",
+   "timestamp": "2026-12-12T01:35:00Z",
+   "used_version": 1,
+   "vault_uuid": "Elf-Package",
+   "item_uuid": "e626945748ac421fabd669321e",
+   "action": "server-fetch",
+   "user": {
+    "uuid": "e0294ee7e89d4d119322a82dd9",
+    "name": "santa-package-elf",
+    "email": "packageelf@1passwordserviceaccounts.com"
+   },
+   "client": {
+    "app_name": "1Password SDK",
+    "app_version": "8.12.48",
+    "platform_name": "macOS",
+    "ip_address": "203.0.113.5"
+   },
+   "location": {
+    "country": "US",
+    "region": "CA",
+    "city": "San Francisco"
+   }
+  },
+  {
+   "uuid": "8a0157229a09451da400c38054",
+   "timestamp": "2026-12-12T02:52:00Z",
+   "used_version": 1,
+   "vault_uuid": "Shared",
+   "item_uuid": "eaf50241ed474412b2d27ff375",
+   "action": "reveal",
+   "user": {
+    "uuid": "516c26bec09d4e4891d199c3be",
+    "name": "Holly Berry",
+    "email": "holly@northpole.test"
+   },
+   "client": {
+    "app_name": "1Password for Mac",
+    "app_version": "8.12.48",
+    "platform_name": "macOS",
+    "ip_address": "192.0.2.10"
+   },
+   "location": {
+    "country": "US",
+    "region": "CA",
+    "city": "San Francisco"
+   }
+  },
+  {
+   "uuid": "3243c67cf0e04404ab3994cd14",
+   "timestamp": "2026-12-12T02:43:00Z",
+   "used_version": 1,
+   "vault_uuid": "Shared",
+   "item_uuid": "e68de060530248ff83fb9a0a64",
+   "action": "reveal",
+   "user": {
+    "uuid": "76a9e67613114f18945f26e7e2",
+    "name": "Jack Frost",
+    "email": "jack@northpole.test"
+   },
+   "client": {
+    "app_name": "1Password for Mac",
+    "app_version": "8.12.48",
+    "platform_name": "macOS",
+    "ip_address": "192.0.2.11"
+   },
+   "location": {
+    "country": "US",
+    "region": "CA",
+    "city": "San Francisco"
+   }
+  },
+  {
+   "uuid": "d4cd6ff6923b433c9738cc4917",
+   "timestamp": "2026-12-12T02:11:00Z",
+   "used_version": 1,
+   "vault_uuid": "Elf-Gift",
+   "item_uuid": "36e19995c9e54a52ac4400b524",
+   "action": "server-fetch",
+   "user": {
+    "uuid": "87d59365fe8a46628c2578497b",
+    "name": "santa-gift-elf",
+    "email": "giftelf@1passwordserviceaccounts.com"
+   },
+   "client": {
+    "app_name": "1Password SDK",
+    "app_version": "8.12.48",
+    "platform_name": "macOS",
+    "ip_address": "203.0.113.5"
+   },
+   "location": {
+    "country": "US",
+    "region": "CA",
+    "city": "San Francisco"
+   }
+  },
+  {
+   "uuid": "7cd589d8596640a6b4f56b1baf",
+   "timestamp": "2026-12-12T02:06:00Z",
+   "used_version": 1,
+   "vault_uuid": "Elf-Dinner",
+   "item_uuid": "be3a19725a68439db65120ab42",
+   "action": "server-fetch",
+   "user": {
+    "uuid": "6fcb7c0b52414c9a9468c9e84f",
+    "name": "santa-dinner-elf",
+    "email": "dinnerelf@1passwordserviceaccounts.com"
+   },
+   "client": {
+    "app_name": "1Password SDK",
+    "app_version": "8.12.48",
+    "platform_name": "macOS",
+    "ip_address": "203.0.113.5"
+   },
+   "location": {
+    "country": "US",
+    "region": "CA",
+    "city": "San Francisco"
+   }
+  },
+  {
+   "uuid": "aac4a49f86ef438d958fc5c5bb",
+   "timestamp": "2026-12-12T02:37:00Z",
+   "used_version": 1,
+   "vault_uuid": "Elf-Package",
+   "item_uuid": "3cd71b3cc93541719ac1d1fcca",
+   "action": "server-fetch",
+   "user": {
+    "uuid": "b377719df5324d86ba9b97fef9",
+    "name": "santa-package-elf",
+    "email": "packageelf@1passwordserviceaccounts.com"
+   },
+   "client": {
+    "app_name": "1Password SDK",
+    "app_version": "8.12.48",
+    "platform_name": "macOS",
+    "ip_address": "203.0.113.5"
+   },
+   "location": {
+    "country": "US",
+    "region": "CA",
+    "city": "San Francisco"
+   }
+  },
+  {
+   "uuid": "mock-scope-drift",
+   "timestamp": "2026-12-12T17:51:59Z",
+   "used_version": 1,
+   "vault_uuid": "Santa-Payments",
+   "item_uuid": "8fc339b6fec445fdbc235a36bf",
+   "action": "server-fetch",
+   "user": {
+    "uuid": "85d76770fd0f49a08aac6176e3",
+    "name": "santa-package-elf",
+    "email": "packageelf@1passwordserviceaccounts.com"
+   },
+   "client": {
+    "app_name": "1Password SDK",
+    "app_version": "8.12.48",
+    "platform_name": "macOS",
+    "ip_address": "203.0.113.5"
+   },
+   "location": {
+    "country": "US",
+    "region": "CA",
+    "city": "San Francisco"
+   }
+  }
+ ],
+ "signinattempts": [
+  {
+   "uuid": "fa51bf2bb0e149fb8bdc6f1ea1",
+   "session_uuid": "9aa5610113174a43ad39cd4a2f",
+   "timestamp": "2026-12-11T16:05:00Z",
+   "category": "success",
+   "type": "credentials_ok",
+   "country": "US",
+   "target_user": {
+    "uuid": "778615caee5f40afb34706c881",
+    "name": "Holly Berry",
+    "email": "holly@northpole.test"
+   },
+   "client": {
+    "app_name": "1Password for Mac",
+    "app_version": "8.12.48",
+    "platform_name": "macOS",
+    "ip_address": "192.0.2.10"
+   },
+   "location": {
+    "country": "US",
+    "region": "CA",
+    "city": "San Francisco"
+   }
+  },
+  {
+   "uuid": "67fc6768600c4b94bc7bf874ba",
+   "session_uuid": "a3dd4817d4a44577a81089549e",
+   "timestamp": "2026-12-11T16:05:00Z",
+   "category": "success",
+   "type": "credentials_ok",
+   "country": "US",
+   "target_user": {
+    "uuid": "2f0b55a1a3324ac7b6b5e2a150",
+    "name": "Jack Frost",
+    "email": "jack@northpole.test"
+   },
+   "client": {
+    "app_name": "1Password for Mac",
+    "app_version": "8.12.48",
+    "platform_name": "macOS",
+    "ip_address": "192.0.2.11"
+   },
+   "location": {
+    "country": "US",
+    "region": "CA",
+    "city": "San Francisco"
+   }
+  },
+  {
+   "uuid": "mock-newip-3am",
+   "session_uuid": "2f0c19b8d34b4f118c81668ebb",
+   "timestamp": "2026-12-12T11:04:00Z",
+   "category": "success",
+   "type": "credentials_ok",
+   "country": "RO",
+   "target_user": {
+    "uuid": "d3bed2b3d30f40d5b6f04225a7",
+    "name": "Jack Frost",
+    "email": "jack@northpole.test"
+   },
+   "client": {
+    "app_name": "1Password for Web",
+    "app_version": "8.12.48",
+    "platform_name": "macOS",
+    "ip_address": "198.51.100.77"
+   },
+   "location": {
+    "country": "RO",
+    "region": "CA",
+    "city": "Bucharest"
+   }
+  },
+  {
+   "uuid": "mock-burst-0",
+   "session_uuid": "d6612aaeee464a73aa6a44ba22",
+   "timestamp": "2026-12-12T19:01:59Z",
+   "category": "credentials_failed",
+   "type": "password_secret_bad",
+   "country": "US",
+   "target_user": {
+    "uuid": "8eb428fe3bb44aa3a1273d900b",
+    "name": "Holly Berry",
+    "email": "holly@northpole.test"
+   },
+   "client": {
+    "app_name": "1Password for Web",
+    "app_version": "8.12.48",
+    "platform_name": "macOS",
+    "ip_address": "198.51.100.23"
+   },
+   "location": {
+    "country": "US",
+    "region": "CA",
+    "city": "San Francisco"
+   }
+  },
+  {
+   "uuid": "mock-burst-1",
+   "session_uuid": "c70ebfbd5c6a46ea81de0d72bc",
+   "timestamp": "2026-12-12T19:02:59Z",
+   "category": "credentials_failed",
+   "type": "password_secret_bad",
+   "country": "US",
+   "target_user": {
+    "uuid": "783e8a25a1df4d958db71919dd",
+    "name": "Holly Berry",
+    "email": "holly@northpole.test"
+   },
+   "client": {
+    "app_name": "1Password for Web",
+    "app_version": "8.12.48",
+    "platform_name": "macOS",
+    "ip_address": "198.51.100.23"
+   },
+   "location": {
+    "country": "US",
+    "region": "CA",
+    "city": "San Francisco"
+   }
+  },
+  {
+   "uuid": "mock-burst-2",
+   "session_uuid": "2ffce454985c41e39c52b22224",
+   "timestamp": "2026-12-12T19:03:59Z",
+   "category": "credentials_failed",
+   "type": "password_secret_bad",
+   "country": "US",
+   "target_user": {
+    "uuid": "334b5106d5404fbfbf610a6ab7",
+    "name": "Holly Berry",
+    "email": "holly@northpole.test"
+   },
+   "client": {
+    "app_name": "1Password for Web",
+    "app_version": "8.12.48",
+    "platform_name": "macOS",
+    "ip_address": "198.51.100.23"
+   },
+   "location": {
+    "country": "US",
+    "region": "CA",
+    "city": "San Francisco"
+   }
+  },
+  {
+   "uuid": "mock-burst-3",
+   "session_uuid": "e52eea82b27a4483bd8d5f6ccd",
+   "timestamp": "2026-12-12T19:04:59Z",
+   "category": "credentials_failed",
+   "type": "password_secret_bad",
+   "country": "US",
+   "target_user": {
+    "uuid": "2fb19d7d5b654a31854f707f65",
+    "name": "Holly Berry",
+    "email": "holly@northpole.test"
+   },
+   "client": {
+    "app_name": "1Password for Web",
+    "app_version": "8.12.48",
+    "platform_name": "macOS",
+    "ip_address": "198.51.100.23"
+   },
+   "location": {
+    "country": "US",
+    "region": "CA",
+    "city": "San Francisco"
+   }
+  },
+  {
+   "uuid": "mock-burst-4",
+   "session_uuid": "94ad07c0310e4ec88eabb85032",
+   "timestamp": "2026-12-12T19:05:59Z",
+   "category": "credentials_failed",
+   "type": "password_secret_bad",
+   "country": "US",
+   "target_user": {
+    "uuid": "e3bf00975ddb4a97aba44e9583",
+    "name": "Holly Berry",
+    "email": "holly@northpole.test"
+   },
+   "client": {
+    "app_name": "1Password for Web",
+    "app_version": "8.12.48",
+    "platform_name": "macOS",
+    "ip_address": "198.51.100.23"
+   },
+   "location": {
+    "country": "US",
+    "region": "CA",
+    "city": "San Francisco"
+   }
+  },
+  {
+   "uuid": "mock-burst-5",
+   "session_uuid": "7a82c0f35fef48abb9dd45dc26",
+   "timestamp": "2026-12-12T19:06:59Z",
+   "category": "credentials_failed",
+   "type": "password_secret_bad",
+   "country": "US",
+   "target_user": {
+    "uuid": "6cfe2c6d0cd04199992a0ebc38",
+    "name": "Holly Berry",
+    "email": "holly@northpole.test"
+   },
+   "client": {
+    "app_name": "1Password for Web",
+    "app_version": "8.12.48",
+    "platform_name": "macOS",
+    "ip_address": "198.51.100.23"
+   },
+   "location": {
+    "country": "US",
+    "region": "CA",
+    "city": "San Francisco"
+   }
+  },
+  {
+   "uuid": "mock-burst-6",
+   "session_uuid": "73713b6b488b49a3b912dafb56",
+   "timestamp": "2026-12-12T19:07:59Z",
+   "category": "credentials_failed",
+   "type": "password_secret_bad",
+   "country": "US",
+   "target_user": {
+    "uuid": "2e35e05c16f94eaf9479909f74",
+    "name": "Holly Berry",
+    "email": "holly@northpole.test"
+   },
+   "client": {
+    "app_name": "1Password for Web",
+    "app_version": "8.12.48",
+    "platform_name": "macOS",
+    "ip_address": "198.51.100.23"
+   },
+   "location": {
+    "country": "US",
+    "region": "CA",
+    "city": "San Francisco"
+   }
+  }
+ ]
+}
