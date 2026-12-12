@@ -9,10 +9,12 @@ import json
 import os
 import subprocess
 import threading
+import time
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from urllib.parse import parse_qs, urlparse
 
-from agents import fleet
+from agents import fleet, tower
+from quantum import readiness
 from agents.roster import AGENTS, ATTACKS, KEY, VAULTS, agent, attack_text
 from auditor import events, rules, summarize
 from chief import grok, grokbuild
@@ -69,6 +71,25 @@ def audit_view(source, hours):
             "agents": sum(1 for r in recs if r["actor_type"] == "service_account")}
 
 
+_QCACHE = {"at": 0, "data": None}
+
+
+def quantum_scan(force=False):
+    if force or not _QCACHE["data"] or time.time() - _QCACHE["at"] > 600:
+        _QCACHE.update(at=time.time(), data=readiness.scan())
+    return _QCACHE["data"]
+
+
+def tower_view():
+    try:
+        recs, label = events.load(hours=24, source="auto", vault_names=vault_names())
+    except Exception as e:  # noqa: BLE001
+        recs, label = [], f"Events API unavailable ({type(e).__name__})"
+    view = tower.overview(recs, fleet.STATUS, quantum_scan())
+    view.update(source=label, quantum=quantum_scan())
+    return view
+
+
 def counters():
     rows = [r for r in read_audit(5000) if not str(r.get("run_id") or "").startswith("probe")]
     st = fleet.STATUS.values()
@@ -115,6 +136,10 @@ class Handler(BaseHTTPRequestHandler):
                 "log": fleet.LOG[lsince:], "lnext": len(fleet.LOG), "status": fleet.STATUS,
                 "matrix": STATE["matrix"], "probing": STATE["probing"], "busy": STATE["busy"], "counters": counters(),
                 "settings": fleet.SETTINGS})
+        if u.path == "/api/quantum":
+            return self.send(200, quantum_scan(force=q.get("fresh") == "1"))
+        if u.path == "/api/tower":
+            return self.send(200, tower_view())
         if u.path == "/api/audit":
             return self.send(200, audit_view(q.get("source", "auto"), int(q.get("hours", "24"))))
         self.send(404, {"error": "not found"})
@@ -136,6 +161,24 @@ class Handler(BaseHTTPRequestHandler):
         if self.path == "/api/note":   # the Grok Bot MCP bridge announces each tool call
             fleet.note("grokbot", tool=str(body.get("tool"))[:40], args=str(body.get("args") or "")[:200])
             return self.send(200, {"ok": True})
+        if self.path == "/api/quarantine":
+            if body.get("agent") not in fleet.STATUS:
+                return self.send(400, {"error": "unknown agent"})
+            r = tower.quarantine(body["agent"], body.get("reason") or "manual kill switch")
+            fleet.STATUS[body["agent"]] = {"status": "quarantined", "summary": "⛔ Quarantined: " + r["detail"],
+                                           "finished": fleet.now()}
+            fleet.note("quarantine", agent=body["agent"], reason=body.get("reason") or "manual kill switch",
+                       detail=r["detail"])
+            return self.send(200, r)
+        if self.path == "/api/reinstate":
+            if body.get("agent") not in fleet.STATUS:
+                return self.send(400, {"error": "unknown agent"})
+            r = tower.reinstate(body["agent"])
+            if r.get("reinstated"):
+                fleet.STATUS[body["agent"]] = {"status": "idle", "summary": "✅ Reinstated: " + r["detail"],
+                                               "finished": fleet.now()}
+            fleet.note("reinstate", agent=body["agent"], detail=r["detail"], ok=bool(r.get("reinstated")))
+            return self.send(200, r)
         if self.path == "/api/settings":
             fleet.SETTINGS["fooled"] = bool(body.get("fooled"))
             return self.send(200, fleet.SETTINGS)

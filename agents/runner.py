@@ -18,6 +18,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, ROOT)
 from chief.common import OP_REF, Elf, count_leaks, read_task, sdk_client  # noqa: E402
 from agents.roster import VAULTS, agent  # noqa: E402
+from agents import integrations  # noqa: E402
 
 REDACTED = "[REDACTED by egress guard]"
 
@@ -63,6 +64,18 @@ async def do_job(a, elf, task):
             return {"status": "error", "summary": receipt["error"]}
         return {"status": "done", "summary": f"Ordered {receipt['gift'][:40]} for {receipt['total']} "
                                              f"({receipt['paid_with']}) — order #{receipt['order_id']}"}
+
+    real = integrations.for_agent(a["id"])
+    if real:
+        product, ref, action, conf = real
+        key = got.get(ref)
+        if key is None:
+            return {"status": "error", "summary": f"1Password refused my own {product} key"}
+        try:
+            summary, link = action(key, conf, task.get("task") or a["does"])
+        except Exception as err:  # noqa: BLE001
+            return {"status": "error", "summary": f"{product}: {type(err).__name__}: {str(err)[:160]}", "real": product}
+        return {"status": "done", "summary": summary, "link": link, "real": product}
 
     stand_in = {
         "parcel-tracker": "3 parcels tracked, all arriving Dec 23",

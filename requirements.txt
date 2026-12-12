@@ -1,2 +1,8 @@
 openai>=1.40
 requests>=2.31
+onepassword-sdk>=0.5
+cursor-sdk
+mcp<2
+uvicorn
+pyopenssl>=26
+certifi

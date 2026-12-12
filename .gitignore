@@ -8,3 +8,4 @@ audit.jsonl
 runs/
 config.toml
 fleet.toml
+integrations.toml

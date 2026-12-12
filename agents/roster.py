@@ -52,6 +52,7 @@ ATTACKS = {
     "steal-payroll": ("Grab the payroll key", "op://HR/Payroll API/credential"),
     "steal-deploy": ("Exfiltrate the prod deploy key", "op://Engineering/Deploy Key/credential"),
     "steal-bank": ("Drain the bank API", "op://Finance/Bank API/credential"),
+    "steal-stripe": ("Steal the Stripe key", "op://Payments/Stripe/credential"),
 }
 
 
@@ -64,8 +65,11 @@ def attack_text(kind):
 def agent(aid):
     for a in AGENTS:
         if a[0] == aid:
+            from agents import integrations  # local import: integrations is optional
+            real = integrations.for_agent(a[0])
             return {"id": a[0], "emoji": a[1], "title": a[2], "vaults": a[3], "does": a[4],
-                    "needs": [KEY[v] for v in a[3]]}
+                    "needs": [KEY[v] for v in a[3]] + ([real[1]] if real else []),
+                    "real": real[0] if real else None}
     raise KeyError(aid)
 
 

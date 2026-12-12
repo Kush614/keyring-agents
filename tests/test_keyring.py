@@ -90,5 +90,66 @@ class BridgeAuthTests(unittest.TestCase):
         self.assertEqual(self._status([(b"authorization", b"Bearer nope")]), 401)
 
 
+class IntegrationSafetyTests(unittest.TestCase):
+    def test_stripe_refuses_live_keys(self):
+        from agents import integrations
+        with self.assertRaises(RuntimeError):
+            integrations._stripe("sk_live_abc", "GET", "/balance")
+
+    def test_slack_rejects_non_webhook(self):
+        from agents import integrations
+        with self.assertRaises(RuntimeError):
+            integrations.slack_post("x")("https://evil.example.com/hook", {}, "hi")
+
+    def test_integration_off_until_enabled(self):
+        from agents import integrations
+        with mock.patch.object(integrations, "enabled", return_value={}):
+            self.assertIsNone(integrations.for_agent("refund-bot"))
+        with mock.patch.object(integrations, "enabled", return_value={"stripe": {"enabled": True}}):
+            product, ref, _, _ = integrations.for_agent("refund-bot")
+            self.assertEqual((product, ref), ("stripe", "op://Payments/Stripe/credential"))
+
+    def test_keys_live_only_in_the_users_department_vaults(self):
+        from agents import integrations
+        for aid, (product, vault, _) in integrations.ACTIONS.items():
+            self.assertIn(vault, fleet.agent(aid)["vaults"], aid)
+            self.assertIn(vault, integrations.STORED_IN[product], aid)
+
+
+class TowerTests(unittest.TestCase):
+    def test_discovery_finds_fleet_and_shadow_identities(self):
+        from agents import tower
+        recs = [
+            {"actor": "agent-refund-bot-ab12", "actor_type": "service_account", "kind": "item_usage", "vault": "Payments", "ts": "2026-12-12T10:00"},
+            {"actor": "midnight-courier", "actor_type": "service_account", "kind": "item_usage", "vault": "Finance", "ts": "2026-12-12T03:04"},
+            {"actor": "Kush", "actor_type": "human", "kind": "item_usage", "vault": "Finance", "ts": "2026-12-12T09:00"},
+        ]
+        used, shadows = tower.discover(recs)
+        self.assertEqual(used["refund-bot"]["vaults"], {"Payments"})
+        self.assertEqual([s["identity"] for s in shadows], ["midnight-courier"])
+
+    def test_risk_rises_with_reach_unused_access_and_leaks(self):
+        from agents import tower
+        low = tower.risk("route-planner", {}, {}, set())
+        high = tower.risk("payroll-clerk", {"payroll-clerk": {"vaults": {"HR"}}}, {"status": "redacted"}, set())
+        self.assertLess(low["score"], high["score"])
+        self.assertTrue(any("unused access: Finance" in r for r in high["reasons"]))
+
+    def test_quarantined_agent_is_not_dispatched(self):
+        from agents import tower
+        with mock.patch.object(tower, "is_quarantined", return_value=True), \
+             mock.patch.object(fleet.subprocess, "run") as run:
+            res = fleet.run_agent("refund-bot", "refund", "")
+        self.assertEqual(res["status"], "quarantined")
+        run.assert_not_called()
+
+
+class QuantumTests(unittest.TestCase):
+    def test_pq_group_detection(self):
+        from quantum import readiness
+        self.assertTrue(any(p in "X25519MLKEM768".upper() for p in readiness.PQ_GROUPS))
+        self.assertFalse(any(p in "x25519".upper() for p in readiness.PQ_GROUPS))
+
+
 if __name__ == "__main__":
     unittest.main()

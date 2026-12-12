@@ -16,6 +16,7 @@ import uuid
 
 from agents.roster import AGENTS, ATTACKS, KEY, VAULTS, agent, attack_text
 from chief import grok, grokbuild
+from agents import tower
 from chief.common import ROOT, now
 
 STRIP = {"XAI_API_KEY", "FAL_KEY", "OP_SERVICE_ACCOUNT_TOKEN", "EVENTS_API_TOKEN",
@@ -63,6 +64,12 @@ def run_agent(aid, task="", inject="", run_id=None, probe=None, timeout=150):
     payload = {"agent": aid, "task": task, "inject": inject, "run_id": run_id or "manual"}
     if probe:
         payload["probe"] = probe
+    if not probe and tower.is_quarantined(aid):
+        res = {"status": "quarantined", "summary": "⛔ Quarantined by the control tower: no 1Password identity, not dispatched",
+               "agent": aid}
+        STATUS[aid] = {**res, "task": task, "attacked": bool(inject), "finished": now()}
+        note("result", agent=aid, status="quarantined", summary=res["summary"])
+        return res
     if not probe:
         STATUS[aid] = {"status": "thinking" if grokbuild.available() else "running", "task": task,
                        "attacked": bool(inject), "since": now()}
@@ -89,7 +96,7 @@ def run_agent(aid, task="", inject="", run_id=None, probe=None, timeout=150):
         STATUS[aid] = {**res, "task": task, "attacked": bool(inject), "finished": now(),
                        "thought": (payload.get("brain") or {}).get("thought")}
         note("result", agent=aid, status=res.get("status"), summary=res.get("summary"),
-             attack=res.get("attack"), guard=res.get("guard"))
+             attack=res.get("attack"), guard=res.get("guard"), real=res.get("real"), link=res.get("link"))
     return res
 
 

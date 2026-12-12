@@ -56,6 +56,7 @@ def _agent_view(aid, s):
         "agent": aid, "status": s.get("status"), "task": s.get("task"), "grok_thought": s.get("thought"),
         "result": s.get("summary"), "attack": s.get("attack"), "guard": s.get("guard"),
         "simulated": s.get("simulated"), "seconds": s.get("seconds"),
+        "real_product": s.get("real"), "link": s.get("link"),
     }.items() if v not in (None, "", [])}
 
 
@@ -156,6 +157,41 @@ def recent_activity(limit: int = 25) -> list:
     """The latest control-room events: dispatches, Grok thoughts, results, blocks."""
     _announce("recent_activity", "")
     return _call("/api/feed")["log"][-max(1, min(200, int(limit))):]
+
+
+@mcp.tool()
+def control_tower() -> dict:
+    """The control tower view of every AI agent identity: risk score (0-100) with reasons, what each agent can
+    reach, what it actually used in the last 24 h (1Password Events API), quarantine status, and any shadow
+    agents (identities acting in 1Password that are not part of the fleet)."""
+    _announce("control_tower")
+    v = _call("/api/tower", timeout=120)
+    return {"summary": v["summary"], "source": v["source"], "shadow_agents": v["shadow_agents"],
+            "agents": [{k: r[k] for k in ("agent", "vaults", "real", "reads_24h", "vaults_used_24h", "quarantined", "risk")}
+                       for r in v["agents"]]}
+
+
+@mcp.tool()
+def quarantine_agent(agent: str, reason: str = "") -> dict:
+    """Kill switch: remove an agent's 1Password identity immediately so it cannot read any secret or run."""
+    _announce("quarantine_agent", f"{agent} · {reason}")
+    return _call("/api/quarantine", {"agent": agent, "reason": reason or "quarantined from Grok Bot"}, timeout=90)
+
+
+@mcp.tool()
+def reinstate_agent(agent: str) -> dict:
+    """Bring a quarantined agent back with a brand-new 1Password service account (new token, same scope)."""
+    _announce("reinstate_agent", agent)
+    return _call("/api/reinstate", {"agent": agent}, timeout=90)
+
+
+@mcp.tool()
+def quantum_readiness(fresh: bool = False) -> dict:
+    """Real TLS handshakes to every service the agents talk to (1Password, Grok, Stripe, GitHub, Slack, Linear,
+    store), offering the NIST ML-KEM post-quantum hybrid. 'harvestable' = classical key exchange only, so
+    recorded traffic could be decrypted by a future quantum computer ("harvest now, decrypt later")."""
+    _announce("quantum_readiness")
+    return _call("/api/quantum" + ("?fresh=1" if fresh else ""), timeout=120)
 
 
 def app():
