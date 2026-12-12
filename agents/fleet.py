@@ -37,6 +37,34 @@ def note(kind, **kw):
         LOG.append({"i": len(LOG), "ts": now(), "kind": kind, **kw})
 
 
+# Each agent's own service-account token ("badge"), read from its 1Password Environment ONCE at startup,
+# so agents keep working when the 1Password desktop app auto-locks. Memory only: never written to disk,
+# never logged, never sent to Grok; each agent process receives only its own badge.
+BADGES = {}
+
+
+def load_badges():
+    """Read every agent's badge in parallel. Needs the desktop app unlocked once. Returns count loaded."""
+    import concurrent.futures as cf
+
+    def one(aid):
+        r = subprocess.run(["op", "environment", "secret", "get", "OP_SERVICE_ACCOUNT_TOKEN", "--environment",
+                            env_ids()[aid], "--reveal", "--format", "json"], capture_output=True, text=True, timeout=90,
+                           env={k: v for k, v in os.environ.items() if k != "OP_SERVICE_ACCOUNT_TOKEN"})
+        if r.returncode == 0:
+            try:
+                return aid, json.loads(r.stdout).get("value")
+            except json.JSONDecodeError:
+                return aid, None
+        return aid, None
+
+    with cf.ThreadPoolExecutor(max_workers=6) as pool:
+        for aid, tok in pool.map(one, [a[0] for a in AGENTS]):
+            if tok and not tower.is_quarantined(aid):
+                BADGES[aid] = tok
+    return len(BADGES)
+
+
 SETTINGS = {"fooled": True}   # True = assume the model obeys injections (shows 1Password + guard doing the work)
 STRIP |= {"GROK_BUILD_API_KEY"}
 
@@ -84,9 +112,13 @@ def run_agent(aid, task="", inject="", run_id=None, probe=None, timeout=150):
                 STATUS[aid] = {**STATUS[aid], "status": "running", "thought": f"(Grok unavailable: {type(err).__name__})"}
     started = time.time()
     try:
-        p = subprocess.run(["op", "run", "--environment", env_ids()[aid], "--", sys.executable,
-                            os.path.join(ROOT, "agents", "runner.py")], input=json.dumps(payload),
-                           capture_output=True, text=True, timeout=timeout, env=env, cwd=ROOT)
+        runner = [sys.executable, os.path.join(ROOT, "agents", "runner.py")]
+        if aid in BADGES:   # badge loaded at startup: no desktop-app prompt needed
+            cmd, env = runner, {**env, "OP_SERVICE_ACCOUNT_TOKEN": BADGES[aid]}
+        else:               # fall back to asking the 1Password app for it
+            cmd = ["op", "run", "--environment", env_ids()[aid], "--", *runner]
+        p = subprocess.run(cmd, input=json.dumps(payload), capture_output=True, text=True,
+                           timeout=timeout, env=env, cwd=ROOT)
         lines = [x for x in p.stdout.strip().splitlines() if x.startswith("{")]
         res = json.loads(lines[-1]) if lines else {"status": "error", "summary": f"no output (exit {p.returncode})"}
     except subprocess.TimeoutExpired:

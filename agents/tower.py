@@ -61,6 +61,8 @@ def quarantine(aid, reason="manual"):
     env = env_ids()[aid]
     r = _op("environment", "secret", "delete", "OP_SERVICE_ACCOUNT_TOKEN", "--environment", env)
     removed = r.returncode == 0
+    from agents import fleet
+    fleet.BADGES.pop(aid, None)   # the in-memory copy dies with it
     q = quarantined()
     q[aid] = {"at": time.strftime("%Y-%m-%dT%H:%M:%S"), "reason": reason[:200], "token_removed": removed}
     _save_q(q)
@@ -79,6 +81,8 @@ def reinstate(aid):
     if r.returncode != 0:
         return {"agent": aid, "reinstated": False, "detail": (r.stderr or "").strip()[:200]}
     token = r.stdout.strip()
+    from agents import fleet
+    fleet.BADGES[aid] = token
     _op("environment", "secret", "delete", "OP_SERVICE_ACCOUNT_TOKEN", "--environment", env)
     w = _op("environment", "secret", "create", "OP_SERVICE_ACCOUNT_TOKEN", "-", "--environment", env,
             stdin=json.dumps({"value": token}))

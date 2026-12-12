@@ -6,6 +6,22 @@
 > Keyring does it for a live 20-agent fleet with real 1Password identities, and checks which agent traffic could be decrypted by a
 > future quantum computer ("harvest now, decrypt later").
 
+## The North Pole (UI)
+
+`http://127.0.0.1:8077` is a 3D workshop (Three.js):
+- **The scene.** The glowing tree is 1Password, the gift boxes are department vaults, and the 20 elves are the agents.
+  Every real secret read flies as an ornament: green into the gift when allowed, red bouncing back when 1Password refuses.
+- **Click to inspect.** Click an elf to inspect, attack, kill or reinstate it. Click a gift to see who can open it.
+- **Workflows.** Four one-click workflows with a step tracker: 🎄 Holiday rush, ☠️ Red-team night, 🗼 Security sweep,
+  🚨 Incident response (hijack → detect → kill switch → reinstate).
+- **🧝 Jingle, the helper chatbot.** Grok-powered with a keyword fallback; it answers questions and takes actions ("attack the recruiter", "kill the payroll clerk").
+- **🔌 Apps view.** Live panels built from the real data of 1Password, GitHub, Stripe, Slack and Linear (they can't be iframed), each with a link out.
+- **Classic view.** The 2D dashboard is still at `/classic`.
+
+**One unlock per start.** At startup the server reads each agent's service-account token from its 1Password Environment once
+(memory only). Agents then authenticate as themselves and keep working when the 1Password desktop app auto-locks.
+Only kill/reinstate (which change 1Password) need the app again.
+
 ## The control tower
 
 | | What it does | Real or simulated |

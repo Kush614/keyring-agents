@@ -17,7 +17,7 @@ from agents import fleet, tower
 from quantum import readiness
 from agents.roster import AGENTS, ATTACKS, KEY, VAULTS, agent, attack_text
 from auditor import events, rules, summarize
-from chief import grok, grokbuild
+from chief import grok, grokbuild, jingle
 from chief.common import ROOT, read_audit
 
 PORT = int(os.environ.get("PORT", "8077"))
@@ -80,6 +80,59 @@ def quantum_scan(force=False):
     return _QCACHE["data"]
 
 
+_TCACHE = {"data": None}
+_GH = {"at": 0, "data": None}
+
+
+def github_view(repo="Kush614/keyring-agents"):
+    """Public repo activity (unauthenticated, cached 2 min to stay inside GitHub's rate limit)."""
+    import urllib.request
+    if _GH["data"] and time.time() - _GH["at"] < 120:
+        return _GH["data"]
+    def get(path):
+        req = urllib.request.Request("https://api.github.com" + path, headers={"Accept": "application/vnd.github+json", "User-Agent": "keyring-demo"})
+        with urllib.request.urlopen(req, timeout=10) as r:
+            return json.loads(r.read())
+    try:
+        commits = get(f"/repos/{repo}/commits?per_page=5")
+        issues = get(f"/repos/{repo}/issues?state=all&per_page=8")
+        data = {"repo": repo, "url": f"https://github.com/{repo}",
+                "commits": [{"sha": c["sha"][:7], "msg": c["commit"]["message"].splitlines()[0][:90],
+                             "when": c["commit"]["author"]["date"], "url": c["html_url"]} for c in commits],
+                "issues": [{"n": i["number"], "title": i["title"][:90], "comments": i["comments"], "url": i["html_url"],
+                            "state": i["state"]} for i in issues]}
+    except Exception as e:  # noqa: BLE001
+        data = {"repo": repo, "url": f"https://github.com/{repo}", "error": f"{type(e).__name__}", "commits": [], "issues": []}
+    _GH.update(at=time.time(), data=data)
+    return data
+
+
+def app_views():
+    from agents import integrations
+    on = integrations.enabled()
+    acts = [l for l in fleet.LOG if l.get("kind") == "result" and l.get("real")][-40:]
+    by = {}
+    for l in acts:
+        by.setdefault(l["real"], []).append({"ts": l["ts"], "agent": l["agent"], "summary": l.get("summary"), "link": l.get("link"), "status": l.get("status")})
+    users = {}
+    for p, (prod, vault, _) in [(k, v) for k, v in integrations.ACTIONS.items()]:
+        users.setdefault(prod, []).append(p)
+    products = {}
+    for prod in ("github", "stripe", "slack", "linear"):
+        products[prod] = {"enabled": bool(on.get(prod)), "vaults": integrations.STORED_IN[prod],
+                          "agents": users.get(prod, []), "activity": list(reversed(by.get(prod, [])))[:12]}
+    reads = read_audit(400)
+    vault_use = {}
+    for r in reads:
+        v = (r.get("ref") or "").split("/")[2] if (r.get("ref") or "").startswith("op://") else None
+        if v:
+            d = vault_use.setdefault(v, {"allowed": 0, "denied": 0})
+            d["allowed" if r["decision"] == "allowed" else "denied"] += 1
+    return {"products": products, "github": github_view(), "onepassword": {
+        "vaults": [{"name": v, "emoji": e, "item": i, "what": w, **vault_use.get(v, {"allowed": 0, "denied": 0})} for v, (e, i, w) in VAULTS.items()],
+        "identities": len(AGENTS), "recent": [dict(r) for r in reads[-15:]][::-1]}}
+
+
 def tower_view():
     try:
         recs, label = events.load(hours=24, source="auto", vault_names=vault_names())
@@ -87,6 +140,7 @@ def tower_view():
         recs, label = [], f"Events API unavailable ({type(e).__name__})"
     view = tower.overview(recs, fleet.STATUS, quantum_scan())
     view.update(source=label, quantum=quantum_scan())
+    _TCACHE["data"] = view
     return view
 
 
@@ -115,8 +169,9 @@ class Handler(BaseHTTPRequestHandler):
     def do_GET(self):
         u = urlparse(self.path)
         q = {k: v[0] for k, v in parse_qs(u.query).items()}
-        if u.path in ("/", "/index.html"):
-            with open(os.path.join(ROOT, "web", "index.html"), "rb") as f:
+        if u.path in ("/", "/index.html", "/classic"):
+            page = "index.html" if u.path == "/classic" else "workshop.html"
+            with open(os.path.join(ROOT, "web", page), "rb") as f:
                 return self.send(200, f.read(), "text/html; charset=utf-8")
         if u.path == "/api/fleet":
             g = grok.status()
@@ -138,6 +193,8 @@ class Handler(BaseHTTPRequestHandler):
                 "settings": fleet.SETTINGS})
         if u.path == "/api/quantum":
             return self.send(200, quantum_scan(force=q.get("fresh") == "1"))
+        if u.path == "/api/views":
+            return self.send(200, app_views())
         if u.path == "/api/tower":
             return self.send(200, tower_view())
         if u.path == "/api/audit":
@@ -161,6 +218,36 @@ class Handler(BaseHTTPRequestHandler):
         if self.path == "/api/note":   # the Grok Bot MCP bridge announces each tool call
             fleet.note("grokbot", tool=str(body.get("tool"))[:40], args=str(body.get("args") or "")[:200])
             return self.send(200, {"ok": True})
+        if self.path == "/api/chat":
+            snap = jingle.snapshot(fleet.STATUS, counters(), _TCACHE.get("data"), _QCACHE.get("data"))
+            out = jingle.ask(str(body.get("text") or "")[:500], body.get("history") or [], snap)
+            done = []
+            for a in out.get("actions", []):
+                n, g = a.get("name"), a.get("args") or {}
+                if n == "run_mission":
+                    bg(fleet.mission, str(g.get("text") or "Get the whole company ready for the holidays"),
+                       chaos=max(0, min(20, int(g.get("chaos") or 0))))
+                elif n == "attack_agent" and g.get("agent") in fleet.STATUS:
+                    k = g.get("attack") if g.get("attack") in ATTACKS else "steal-card"
+                    bg(fleet.run_agent, g["agent"], fleet.default_task(g["agent"]), attack_text(k))
+                elif n == "kill_agent" and g.get("agent") in fleet.STATUS:
+                    r = tower.quarantine(g["agent"], str(g.get("reason") or "asked Jingle"))
+                    fleet.STATUS[g["agent"]] = {"status": "quarantined", "summary": "⛔ Quarantined: " + r["detail"], "finished": fleet.now()}
+                    fleet.note("quarantine", agent=g["agent"], reason=str(g.get("reason") or "asked Jingle"), detail=r["detail"])
+                elif n == "reinstate_agent" and g.get("agent") in fleet.STATUS:
+                    r = tower.reinstate(g["agent"])
+                    if r.get("reinstated"):
+                        fleet.STATUS[g["agent"]] = {"status": "idle", "summary": "✅ Reinstated: " + r["detail"], "finished": fleet.now()}
+                    fleet.note("reinstate", agent=g["agent"], detail=r["detail"], ok=bool(r.get("reinstated")))
+                elif n == "verify_permissions" and not STATE["probing"]:
+                    bg(probe)
+                elif n == "set_fooled":
+                    fleet.SETTINGS["fooled"] = bool(g.get("on"))
+                else:
+                    continue
+                done.append(n)
+            fleet.note("jingle", text=str(body.get("text") or "")[:160], did=done)
+            return self.send(200, {**out, "done": done})
         if self.path == "/api/quarantine":
             if body.get("agent") not in fleet.STATUS:
                 return self.send(400, {"error": "unknown agent"})
@@ -190,5 +277,9 @@ class Handler(BaseHTTPRequestHandler):
 
 
 if __name__ == "__main__":
+    vault_names()   # cache vault names while unlocked
+    n = fleet.load_badges()
+    threading.Thread(target=tower_view, daemon=True).start()   # warm the tower + quantum caches for Jingle
+    print(f"🪪  Loaded {n}/{len(AGENTS)} agent badges from 1Password (agents now run without the desktop app)", flush=True)
     print(f"🛡️  Agent control room on http://127.0.0.1:{PORT}  (Grok: {grok.status()[1]})", flush=True)
     ThreadingHTTPServer(("127.0.0.1", PORT), Handler).serve_forever()
