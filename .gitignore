@@ -9,4 +9,4 @@ runs/
 config.toml
 fleet.toml
 integrations.toml
-media/
+/media/
